@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DVC Portal</title>
+<style>
+  /* ----- General ----- */
+  body {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    background: #121212;
+    color: #fff;
+  }
+  a { color: #0ff; text-decoration: none; }
+  a:hover { color: #0f0; }
+
+  /* ----- Header / Nav ----- */
+  header {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #1f1f1f;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  nav a { margin-left: 2rem; font-weight: bold; cursor: pointer; }
+
+  /* ----- Hero ----- */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+    text-align: center;
+  }
+  .hero h1 { font-size: 3rem; margin-bottom: 1rem; color: #0ff; }
+  .hero p { font-size: 1.2rem; color: #aaa; }
+
+  /* ----- Sections ----- */
+  section {
+    padding: 4rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  h2 { color: #0ff; margin-bottom: 1rem; }
+  .card {
+    background: #1f1f1f;
+    padding: 1rem 2rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid #0ff;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .card:hover { transform: translateX(10px); background: #0ff1; }
+
+  /* ----- Shards ----- */
+  .shards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .shard {
+    width: 80px; height: 80px;
+    background: #0ff2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    border-radius: 6px;
+    transition: transform 0.2s, background 0.2s;
+    cursor: pointer;
+  }
+  .shard:hover { transform: scale(1.2); background: #0ff4; }
+
+  /* ----- Footer ----- */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    background: #1f1f1f;
+    color: #888;
+  }
+  footer a { margin: 0 0.5rem; }
+
+  /* ----- Modals ----- */
+  .modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0; top: 0; width: 100%; height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.85); 
+  }
+  .modal-content {
+    background-color: #1f1f1f;
+    margin: 10% auto; 
+    padding: 2rem;
+    border: 1px solid #0ff;
+    width: 80%; 
+    max-width: 600px;
+    color: #fff;
+    border-radius: 8px;
+    position: relative;
+  }
+  .close {
+    color: #0ff;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  .close:hover { color: #0f0; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div>DVC</div>
+  <nav>
+    <a href="#api">API</a>
+    <a href="#commands">Commands</a>
+    <a href="#shards">Shards</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>DVC</h1>
+  <p>A minimal developer portal inspired by RAC.</p>
+</section>
+
+<!-- API Endpoints -->
+<section id="api">
+  <h2>API Endpoints</h2>
+  <div class="card" onclick="alert('GET /projects → Returns all current projects in the system')">GET /projects</div>
+  <div class="card" onclick="alert('POST /led → Triggers LED demo sequence on connected device')">POST /led</div>
+  <div class="card" onclick="alert('GET /status → Fetches server and system status')">GET /status</div>
+  <div class="card" onclick="alert('POST /login → Authenticate user and return token')">POST /login</div>
+  <div class="card" onclick="alert('GET /users → Lists all registered users')">GET /users</div>
+  <div class="card" onclick="alert('POST /messages → Sends a message to the system')">POST /messages</div>
+  <div class="card" onclick="alert('GET /settings → Retrieves system settings')">GET /settings</div>
+  <div class="card" onclick="alert('POST /update → Push system update')">POST /update</div>
+  <div class="card" onclick="alert('GET /notifications → Lists all notifications')">GET /notifications</div>
+  <div class="card" onclick="alert('POST /shutdown → Safely shuts down the system')">POST /shutdown</div>
+</section>
+
+<!-- Commands -->
+<section id="commands">
+  <h2>Commands</h2>
+  <div class="card" onclick="alert('Executes the LED animation routine')">Run LED Sequence</div>
+  <div class="card" onclick="alert('Runs a virtual robot movement simulation')">Simulate Robot Move</div>
+  <div class="card" onclick="alert('Restarts the server safely without losing data')">Restart Server</div>
+  <div class="card" onclick="alert('Shuts down the device safely')">Shutdown Device</div>
+  <div class="card" onclick="alert('Checks network connectivity and status')">Check Network</div>
+  <div class="card" onclick="alert('Enables debugging mode for system logs')">Enable Debug Mode</div>
+  <div class="card" onclick="alert('Generates system activity report')">Generate Report</div>
+  <div class="card" onclick="alert('Synchronizes all shards with main server')">Sync Shards</div>
+  <div class="card" onclick="alert('Backs up all critical system data')">Backup Data</div>
+  <div class="card" onclick="alert('Performs maintenance routine on all devices')">Run Maintenance</div>
+</section>
+
+<!-- Shards -->
+<section id="shards">
+  <h2>Shards</h2>
+  <div class="shards">
+    <!-- 20 shards example -->
+    ${[...Array(20)].map((_,i) => `<div class="shard" onclick="alert('Shard ${i+1} status: Online')">${i+1}</div>`).join('')}
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>&copy; 2026 DVC</div>
+  <div style="margin-top:0.5rem;">
+    <a id="termsLink">Terms of Service</a> | <a id="privacyLink">Privacy Policy</a>
+  </div>
+</footer>
+
+<!-- Terms Modal -->
+<div id="termsModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('termsModal')">&times;</span>
+    <h2>Terms of Service</h2>
+    <p>Welcome to DVC. By using this site, you agree to comply with all rules and guidelines. Use responsibly. Do not misuse APIs or commands. All data is for demonstration purposes. We reserve the right to update these terms at any time.</p>
+  </div>
+</div>
+
+<!-- Privacy Modal -->
+<div id="privacyModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('privacyModal')">&times;</span>
+    <h2>Privacy Policy</h2>
+    <p>DVC respects your privacy. No personal data is collected unless explicitly stated. Cookies or logs are minimal and only for demo purposes. We do not share any information with third parties.</p>
+  </div>
+</div>
+
+<script>
+  // Modal logic
+  const termsModal = document.getElementById('termsModal');
+  const privacyModal = document.getElementById('privacyModal');
+  document.getElementById('termsLink').onclick = () => { termsModal.style.display = 'block'; }
+  document.getElementById('privacyLink').onclick = () => { privacyModal.style.display = 'block'; }
+  function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+  window.onclick = function(event) {
+    if(event.target == termsModal) termsModal.style.display = 'none';
+    if(event.target == privacyModal) privacyModal.style.display = 'none';
+  }
+
+  // Shards click status
+  document.querySelectorAll('.shard').forEach((shard, i) => {
+    shard.onclick = () => alert(`Shard ${i+1} status: Online`);
+  });
+</script>
+
+</body>
+</html>
